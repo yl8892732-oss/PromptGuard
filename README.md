@@ -32,10 +32,13 @@ python scripts/generate.py \
   --output results/bird.mp4
 ```
 
-This short example writes an MP4 and a JSON sidecar with configuration and routing diagnostics. Use `--mode dense` and a separate output path to generate a dense-attention comparison with the same prompt and seed. Run `python -m pytest -q` to check the implementation without downloading model weights.
+This short example writes an MP4 and a JSON sidecar with configuration and routing diagnostics. Use `--mode dense` and a separate output path to generate a dense-attention comparison with the same prompt and seed. Run `python -m pytest -q` to check the implementation, benchmark utilities, and batch runner.
 
-## Reproduction scope
+## Benchmark workflows
 
-This repository provides the PyTorch reference implementation, manifest tooling for both benchmarks, and a resumable T2V-CompBench V2 generation runner. The [experiment protocol](docs/reproduction.md) records the full study settings and the steps currently available. End-to-end evaluation, formal performance measurements, and regeneration of the manuscript's Tables I and II remain unverified with this release.
+Use the [experiment protocol](docs/reproduction.md) to prepare T2V-CompBench V2 and VBench prompt manifests and look up the manuscript settings, including checkpoint, seeds, and scoring procedures.
+
+- **T2V-CompBench V2** — Generate Dense and PromptGuard videos with the resumable batch runner. The protocol includes a paired example and instructions for preparing the LLaVA-1.6-13B evaluator.
+- **VBench** — Build the original text-to-video prompt manifest and inspect the generation commands with the dry-run planner.
 
 The repository source is available under the [MIT License](LICENSE). Upstream models and benchmarks are obtained separately under their respective terms.
