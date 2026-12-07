@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "PromptGuard: Semantic Coverage Guided Sparse Attention for Efficient Video Generation"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Chenyu
+version: 0.1.0
+repository-code: "https://github.com/yl8892732-oss/PromptGuard"
+license: MIT
