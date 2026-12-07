@@ -6,6 +6,12 @@ PromptGuard is a training-free inference method for CogVideoX-2B. It reserves pa
 
 [Method](Method.md) · [Experiment protocol](docs/reproduction.md) · [Citation](CITATION.cff)
 
+## Architecture
+
+![PromptGuard inference architecture showing semantic localization, the refresh decision, and sparse attention in CogVideoX-2B](docs/figures/promptguard-architecture.png)
+
+[Download the vector PDF](docs/figures/promptguard-architecture.pdf)
+
 ## Install
 
 The example targets Linux, Python 3.11, and an NVIDIA GPU compatible with the CUDA 12.6 PyTorch wheel. Run these commands from the repository root.
@@ -40,5 +46,18 @@ Use the [experiment protocol](docs/reproduction.md) to prepare T2V-CompBench V2 
 
 - **T2V-CompBench V2** — Generate Dense and PromptGuard videos with the resumable batch runner. The protocol includes a paired example and instructions for preparing the LLaVA-1.6-13B evaluator.
 - **VBench** — Build the original text-to-video prompt manifest and inspect the generation commands with the dry-run planner.
+
+## Key results
+
+CogVideoX-2B, 49 frames at 720 × 480, 50 denoising steps, and five seeds (43–47). Efficiency measurements use one NVIDIA A100 80 GB.
+
+| Method | T2V-CompBench V2 avg. ↑ | VBench total ↑ | Latency (s/video) ↓ | PFLOPs/video ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Dense attention | 40.66 ± 0.21 | 81.12 ± 0.15 | 155.0 ± 1.9 | 11.40 |
+| PromptGuard | 40.37 ± 0.20 | 80.94 ± 0.14 | 120.0 ± 1.6 | 9.03 |
+
+Across this comparison, PromptGuard reduces latency by **22.6%** and computation by **20.8%**. The T2V-CompBench V2 average and VBench total decrease by 0.29 and 0.18 points, respectively. The ± values are standard deviations across seed-level averages.
+
+## License
 
 The repository source is available under the [MIT License](LICENSE). Upstream models and benchmarks are obtained separately under their respective terms.
