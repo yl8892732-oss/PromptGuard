@@ -6,9 +6,9 @@ PromptGuard is a training-free inference method for CogVideoX-2B. It reserves pa
 
 [Method](Method.md) · [Experiment protocol](docs/reproduction.md) · [Citation](CITATION.cff)
 
-## Architecture
+## Joint-attention structure
 
-![PromptGuard inference architecture showing semantic localization, the refresh decision, and sparse attention in CogVideoX-2B](docs/figures/promptguard-architecture.png)
+![CogVideoX joint-attention matrix highlighting the video-to-video blocks selected by PromptGuard](docs/figures/promptguard-architecture.png)
 
 [Download the vector PDF](docs/figures/promptguard-architecture.pdf)
 
